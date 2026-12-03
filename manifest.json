@@ -1,0 +1,31 @@
+{
+  "brand": "BaluQ",
+  "mode": "preview",
+  "pages": [
+    "index.html",
+    "products/card/index.html",
+    "products/stand/index.html",
+    "products/tag/index.html",
+    "products/one/index.html",
+    "services/index.html",
+    "services/websites/index.html",
+    "services/crm/index.html",
+    "services/erp/index.html",
+    "services/ai-agents/index.html",
+    "services/automation/index.html",
+    "blog/index.html",
+    "blog/google-reviews/index.html",
+    "blog/lead-form-crm/index.html",
+    "blog/nfc-vs-qr/index.html",
+    "blog/business-website-cost/index.html",
+    "blog/dynamic-qr/index.html",
+    "blog/business-website/index.html",
+    "blog/crm-vs-erp/index.html",
+    "blog/ai-business-agent/index.html",
+    "blog/business-automation/index.html",
+    "about/index.html",
+    "demo/index.html",
+    "contact/index.html",
+    "privacy/index.html"
+  ]
+}

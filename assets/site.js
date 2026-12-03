@@ -1,0 +1,10 @@
+const menu=document.querySelector('.menu-toggle'); const nav=document.querySelector('.nav-links');
+menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));
+const form=document.querySelector('#lead-form');
+form?.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const status=document.querySelector('#form-status');const btn=form.querySelector('button[type=submit]');const payload=Object.fromEntries(new FormData(form));const endpoint=form.dataset.endpoint;const text=JSON.stringify({...payload,source:location.origin+location.pathname},null,2);if(!endpoint){const blob=new Blob([text],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='baluq-inquiry.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='הפנייה נשמרה כקובץ במכשיר בלבד. לא נשלחה ל־BaluQ.';return;}btn.disabled=true;status.textContent='שולח…';try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:text});if(!r.ok)throw Error('Submission failed');status.textContent='הפנייה נשלחה בהצלחה.';form.reset();}catch{status.textContent='לא הצלחנו לשלוח. הפרטים נשארו בטופס; נסו שוב מאוחר יותר.';}finally{btn.disabled=false;}});
+const demo=document.querySelector('[data-demo]');if(demo){let n=0,q=0;demo.querySelectorAll('[data-channel]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.channel==='nfc')n++;else q++;demo.querySelector('[data-result]').textContent=`הדמיה מקומית: ${n} פתיחות NFC ו־${q} פתיחות QR. לא נשלחה ביקורת ולא נאסף מידע.`;}));}
+
+// Preselect an explicitly offered service or product from its CTA; reject arbitrary values.
+const interestSelect=document.querySelector('#interest');
+if(interestSelect){const choice=new URLSearchParams(location.search).get('interest');if(choice&&Array.from(interestSelect.options).some(o=>o.value===choice))interestSelect.value=choice;}
